@@ -30,8 +30,9 @@ jobs:
             exit 0
           fi
 
-          url="https://raw.githubusercontent.com/chubin/cheat.sh/$sha/share/cht.sh.txt"
-          sum=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
+          raw="https://raw.githubusercontent.com/chubin/cheat.sh/$sha/share"
+          sum=$(curl -fsSL "$raw/cht.sh.txt" | sha256sum | cut -d' ' -f1)
+          zsum=$(curl -fsSL "$raw/zsh.txt" | sha256sum | cut -d' ' -f1)
           version=${date//-/}
           # Two changes on the same day still need a newer version.
           old=$(sed -nE 's/^  version "(.*)"/\1/p' "$FORMULA")
@@ -41,10 +42,14 @@ jobs:
             version="$version.$(( ${old##*.} + 1 ))"
           fi
 
+          # Repin both the script and the zsh completion to the new commit;
+          # drop any revision, which only applies to the old version.
           sed -i -E \
-            -e "s|^(  url \").*(\")|\1$url\2|" \
+            -e "s|(chubin/cheat\.sh/)[0-9a-f]{40}/|\1$sha/|g" \
             -e "s|^(  version \").*(\")|\1$version\2|" \
             -e "s|^(  sha256 \").*(\")|\1$sum\2|" \
+            -e "/^  resource \"zsh-completion\"/,/^  end/ s|(sha256 \").*(\")|\1$zsum\2|" \
+            -e "/^  revision /d" \
             "$FORMULA"
           git diff
 
