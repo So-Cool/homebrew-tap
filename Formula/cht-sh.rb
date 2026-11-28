@@ -6,9 +6,9 @@ class ChtSh < Formula
   # and the version is that commit's date.
   desc "Command-line client for the cheat.sh cheat sheets"
   homepage "https://github.com/chubin/cheat.sh"
-  url "https://raw.githubusercontent.com/chubin/cheat.sh/0000000000000000000000000000000000000000/share/cht.sh.txt"
-  version "00000000"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  url "https://raw.githubusercontent.com/chubin/cheat.sh/bae856b96329e205967c74b3803023cb2b655df9/share/cht.sh.txt"
+  version "20250729"
+  sha256 "e8028ab7840889854fceaa1652d9fad44d34962dc5915bef667d5d1663e88aa9"
   license "MIT"
 
   livecheck do
