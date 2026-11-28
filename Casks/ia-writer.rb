@@ -25,8 +25,12 @@ cask "ia-writer" do
   uninstall quit: "pro.writer.mac"
 
   zap trash: [
+    "~/Library/Application Scripts/net.ia.writer.export-service",
     "~/Library/Application Scripts/pro.writer.mac",
+    "~/Library/Caches/pro.writer.mac",
+    "~/Library/Containers/net.ia.writer.export-service",
     "~/Library/Containers/pro.writer.mac",
+    "~/Library/Group Containers/group.net.ia.account",
     "~/Library/Group Containers/*.pro.writer.mac",
   ]
 end

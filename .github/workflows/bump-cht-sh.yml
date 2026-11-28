@@ -1,0 +1,55 @@
+name: Bump cht.sh
+
+on:
+  schedule:
+    - cron: "23 6 1 * *"  # every first day of the month at 06:23 UTC
+  workflow_dispatch:  # enable manual runs
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Pin the formula to the newest commit of the script
+        env:
+          GH_TOKEN: ${{ github.token }}  # authenticated GitHub API calls
+          FORMULA: Formula/cht-sh.rb
+        run: |
+          set -euo pipefail
+          read -r sha date < <(gh api \
+            "repos/chubin/cheat.sh/commits?path=share/cht.sh.txt&per_page=1" \
+            --jq '.[0] | "\(.sha) \(.commit.committer.date[0:10])"')
+
+          if grep -q "/$sha/" "$FORMULA"; then
+            echo "Already at $sha"
+            exit 0
+          fi
+
+          url="https://raw.githubusercontent.com/chubin/cheat.sh/$sha/share/cht.sh.txt"
+          sum=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
+          version=${date//-/}
+          # Two changes on the same day still need a newer version.
+          old=$(sed -nE 's/^  version "(.*)"/\1/p' "$FORMULA")
+          if [[ "$old" == "$version" ]]; then
+            version="$version.1"
+          elif [[ "$old" == "$version".* ]]; then
+            version="$version.$(( ${old##*.} + 1 ))"
+          fi
+
+          sed -i -E \
+            -e "s|^(  url \").*(\")|\1$url\2|" \
+            -e "s|^(  version \").*(\")|\1$version\2|" \
+            -e "s|^(  sha256 \").*(\")|\1$sum\2|" \
+            "$FORMULA"
+          git diff
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "cht-sh $version"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
