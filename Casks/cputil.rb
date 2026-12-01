@@ -1,8 +1,8 @@
 cask "cputil" do
   # Version and sha256 are updated by the release workflow of So-Cool/CPUtil
   # on each release.
-  version "0.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "1.0"
+  sha256 "142dcc008586d6986f03cf184c2106163c44986247374fb2097120465a26ac12"
 
   url "https://github.com/So-Cool/CPUtil/releases/download/v#{version}/CPUtil-#{version}.zip"
   name "CPUtil"
