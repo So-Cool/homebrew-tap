@@ -1,13 +1,13 @@
 cask "hotcpu" do
   # Version, sha256 and asset ID in the URL are updated by the release
   # workflow of So-Cool/hotcpu on each release.
-  version "1.5"
-  sha256 "6e11d50b889ed3e881e755596f12d8a9edde6423dbb0cca834021c74524bd81a"
+  version "1.6"
+  sha256 "add6e28d2737cbcc9c48593e453533d627d22db7a2766dfc1021107bca487791"
 
   # So-Cool/hotcpu is private so the zip is downloaded through the GitHub API:
   # export HOMEBREW_GITHUB_API_TOKEN, a token that can read that repository,
   # before installing or upgrading.
-  url "https://api.github.com/repos/So-Cool/hotcpu/releases/assets/795844859",
+  url "https://api.github.com/repos/So-Cool/hotcpu/releases/assets/814996898",
       header: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
