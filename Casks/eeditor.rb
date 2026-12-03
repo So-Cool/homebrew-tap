@@ -1,8 +1,8 @@
 cask "eeditor" do
   # Version and sha256 are updated by the release workflow of So-Cool/EEditor
   # on each release.
-  version "0.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "0.1"
+  sha256 "8b37c8234d8291f051a4750ecaa70c6eacd4277268e77b700066edb209dce751"
 
   url "https://github.com/So-Cool/EEditor/releases/download/v#{version}/EEditor-#{version}.zip"
   name "EEditor"
