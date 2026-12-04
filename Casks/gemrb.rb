@@ -1,6 +1,6 @@
 cask "gemrb" do
-  version "0.0.0,0000-00-00"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "0.9.5,2026-03-23"
+  sha256 "4e3368b2e31cbd551faeb775d91c304db48f184b10492ef767623c3c8cf7cab2"
 
   url "https://downloads.sourceforge.net/project/gemrb/Buildbot%20Binaries/Apple/ARM64/gemrb-#{version.csv.second}-v#{version.csv.first}.zip",
       verified: "downloads.sourceforge.net/project/gemrb/"
