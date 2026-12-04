@@ -2,8 +2,7 @@ cask "gemrb" do
   version "0.9.5,2026-03-23"
   sha256 "4e3368b2e31cbd551faeb775d91c304db48f184b10492ef767623c3c8cf7cab2"
 
-  url "https://downloads.sourceforge.net/project/gemrb/Buildbot%20Binaries/Apple/ARM64/gemrb-#{version.csv.second}-v#{version.csv.first}.zip",
-      verified: "downloads.sourceforge.net/project/gemrb/"
+  url "https://downloads.sourceforge.net/project/gemrb/Buildbot%20Binaries/Apple/ARM64/gemrb-#{version.csv.second}-v#{version.csv.first}.zip"
   name "GemRB"
   desc "Open-source reimplementation of the Infinity Engine"
   homepage "https://gemrb.org/"
