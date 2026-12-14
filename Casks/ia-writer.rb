@@ -1,8 +1,8 @@
 cask "ia-writer" do
   # Version and sha256 are updated monthly by .github/workflows/bump-casks.yml.
   # The version is "<marketing version>,<build number>" given by the zip name.
-  version "8.2.4,82031"
-  sha256 "76c06fca64259cc2fd31bb8157d61593be1d720e782a20cb78973437e4c24ac6"
+  version "8.3.1,83007"
+  sha256 "57071251f7d1078673cb4af8ba468f6ba4aaf22a4a509d4bdedfe388196b768b"
 
   url "https://files.ia.net/writer/release/iA-Writer-#{version.csv.first}-#{version.csv.second}.zip"
   name "iA Writer"
