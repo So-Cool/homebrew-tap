@@ -1,6 +1,6 @@
 cask "gemrb@nightly" do
-  version "2026-12-04,c9226a17"
-  sha256 "969280c73b8a1cb38bf44aeea764d411e9484793a6b41f7eccbaf616ad7e1d38"
+  version "2026-12-13,79e5d008"
+  sha256 "5eee5629a040b79f7f4e91c750f574cb6e14e3aa2326d8187f8f88a6fbc81004"
 
   url "https://downloads.sourceforge.net/project/gemrb/Buildbot%20Binaries/Apple/ARM64/gemrb-#{version.csv.first}-#{version.csv.second}.zip"
   name "GemRB Nightly"
