@@ -16,7 +16,7 @@ jobs:
       # run matrix jobs one at a time since they push to the same branch
       max-parallel: 1
       matrix:
-        cask: [ia-writer, gemrb, gemrb@nightly]  # list of casks
+        cask: [ia-writer, gemrb, gemrb@nightly, nearinfinity]  # list of casks
     steps:
       - name: Set up Homebrew
         id: setup
