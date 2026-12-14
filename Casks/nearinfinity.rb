@@ -1,9 +1,9 @@
 cask "nearinfinity" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "v0.0-00000000"
-  sha256 arm:   "0000000000000000000000000000000000000000000000000000000000000000",
-         intel: "0000000000000000000000000000000000000000000000000000000000000000"
+  version "2.4-20260616"
+  sha256 arm:   "bb35bb7ede1d6d6e949a6f9c216b4eb1d95a5e446b435310021b308bb68f665a",
+         intel: "bb35bb7ede1d6d6e949a6f9c216b4eb1d95a5e446b435310021b308bb68f665a"
 
   url "https://github.com/Argent77/NearInfinity/releases/download/v#{version}/NearInfinity-macos-#{arch}-#{version.tr("-", ".")}.pkg"
   name "Near Infinity"
