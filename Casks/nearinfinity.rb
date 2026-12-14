@@ -16,6 +16,8 @@ cask "nearinfinity" do
     strategy :github_latest
   end
 
+  depends_on :macos
+
   pkg "NearInfinity-macos-#{arch}-#{version.tr("-", ".")}.pkg"
 
   uninstall pkgutil: "org.infinity"
