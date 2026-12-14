@@ -21,4 +21,6 @@ cask "nearinfinity" do
   pkg "NearInfinity-macos-#{arch}-#{version.tr("-", ".")}.pkg"
 
   uninstall pkgutil: "org.infinity"
+
+  zap :not_required
 end
